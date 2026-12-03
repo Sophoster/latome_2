@@ -1,0 +1,38 @@
+process trace_tests {trace_newProcess("trace_tests");
+
+    trace_append("new_parent");
+    dprint("test", "Append: %var(tracebacks)");
+
+    //trace_removeProcess(process_id);
+    //debug_message(str.setToString("REMOVE", tracebacks));
+
+    start loop_trace_test;
+
+    trace_display(process_id);
+
+trace_removeProcess();}
+
+process loop_trace_test {trace_newProcess("loop_test");
+
+    // debug_message(str.setToString("NEW ", tracebacks));
+
+    line iterations = 20;
+    repeat (line index to iterations) {
+        
+        trace_dummy1();
+        trace_dummy2();
+        cpuLimiter();
+        trace_display(process_id);
+
+    }
+    dprint("test", "After Loop: %var(tracebacks)");
+
+trace_removeProcess();}
+
+function trace_dummy1 {trace_append("trace_dummy1");
+
+tr();}
+
+function trace_dummy2 {trace_append("trace_dummy2");
+
+tr();}

@@ -1,1 +1,2 @@
 *.tc linguist-language=typescript
+*.tcdisabled linguist-language=typescript

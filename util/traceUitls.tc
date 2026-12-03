@@ -1,0 +1,63 @@
+function trace_initialize() {
+    declare global tracebacks: {list[str]...} = {};
+    declare global highest_process_id = 0;
+}
+
+function trace_append(parent: str) {
+    dprint("trace_verbose", "New Parent: %var(parent)");
+    if (trace.len() == 0) {
+        trace = [parent];
+        dprint("trace_verbose", "Length = 0: %var(trace)");
+        tracebacks[process_id] = trace;
+        return;
+    }
+
+    line last_parent = trace.pop();
+    trace.append(last_parent);
+
+    if (last_parent == parent) {
+        dprint("trace_verbose", "Last Parent = New Parent: %var(parent)");
+        return;
+    }
+
+    trace.append(parent);
+    tracebacks[process_id] = trace;
+}
+
+function trace_newProcess(process_name: str) {
+    declare local process_name = process_name;
+
+    highest_process_id += 1;
+    declare local process_id = str.setToString(highest_process_id);
+
+    declare local trace: list[str] = [process_name];
+
+    tracebacks[process_id] = trace;
+    dprint("trace_verbose", "Started tracing process %var(process_id) (%var(process_name))");
+}
+
+function trace_display(process_id_to_display: str) {
+    line trace_to_display = tracebacks[process_id_to_display];
+    line trace_message = trace_to_display.join(".");
+    line process_name_to_display = trace_to_display[1];
+
+    dprint("trace_display", "Process: %var(process_id_to_display) (%var(process_name_to_display)): %var(trace_message)", "Info");
+}
+
+function trace_removeProcess(process_id_to_remove?: str = process_id) {
+    //if !(var.exists(process_id_to_remove)) {
+    //    line process_id_to_remove = process_id;
+    //}
+
+
+    tracebacks.remove(process_id_to_remove);
+
+    dprint("trace_verbose", "Removed process %var(process_id_to_remove)");
+}
+
+function tr() {
+    line returning_function = trace.pop();
+    tracebacks[process_id] = trace;
+
+    dprint("trace_verbose", "Returning %var(returning_function)");
+}

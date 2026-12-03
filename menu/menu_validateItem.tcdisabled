@@ -2,9 +2,9 @@
 
 import db_item;
 
-function menu_validateItem(item_data: dict): num {
+function menu_validateItem(item_data: dict[{hash: num}]): num {
 
-    if !(list.contains(global "%var(%uuid.menu_itemHashes)", item_data["hash"])) {
+    if !(list.contains(global "%var(%uuid.menu_itemHashes)" as list, item_data["hash"])) {
         return False;
     }
 

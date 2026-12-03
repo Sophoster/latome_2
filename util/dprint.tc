@@ -1,0 +1,21 @@
+function dprint(
+    debug_type: str,
+    message: any,
+    debug_tier?: str = "Debug",
+    parse_minimessage?: num = False
+) 
+{
+    if (saved enabled_debugs.contains(debug_type)) {
+        if (parse_minimessage == True) {
+            message = txt.parseExpression(str.setToString(message), allowed="Dynamic");
+        }
+        
+        line debug_stylization = debug_tiers[debug_tier];
+        line highlighting = debug_stylization["highlighting"];
+        line permission = debug_stylization["permission"];
+        line sound = debug_stylization["sound"];
+        line style = debug_stylization["style"];
+
+        print(message, permission=permission, sound=sound, style=style);
+    }
+}

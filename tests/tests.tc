@@ -1,0 +1,10 @@
+function tests() {trace_append("tests");
+    if !(saved tests_enabled == True) {
+        tr();return;
+    }
+
+    //test_dictionary_referencing();
+    dprint_test();
+    //start trace_tests();
+
+tr();}

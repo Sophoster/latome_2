@@ -1,5 +1,16 @@
 gameevent startup {
-    line test1: num = 5;
-    line test = getType(line test1);
-    print(line test);
+    init();
+
+    declare saved enabled_debugs = [
+        "test", 
+        "trace_verbose", 
+        "trace_display"
+    ];
+
+    declare saved tests_enabled = True;
+
+    trace_initialize();
+    trace_newProcess("startup");
+
+    tests();
 }

@@ -1,0 +1,12 @@
+function test_dictionary_referencing() {trace_append("test_dictionary_referencing");
+
+    line keys = ["key1", "key2"];
+    line values = [{"wow":50}, "value2"];
+    line test_dictionary = dict.create(keys, values);
+
+    line entry_to_modify = dict.get(test_dictionary, "key1");
+    entry_to_modify = "not the number 50";
+
+    dprint("test", test_dictionary);
+
+tr();}

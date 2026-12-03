@@ -1,6 +1,34 @@
 function init {
+
     declare global True: num = 1;
     declare global False: num = 0;
 
     declare global default_max_cpu: num = 70;
+
+    declare global debug_tiers: {{
+        permission: str, 
+        sound: str, 
+        style: str}...} = {
+            "Debug":{
+                "permission": "Developer", 
+                "sound": "None", 
+                "style": "Debug"
+            },
+            "Warning":{
+                "permission":"Developer",
+                "sound":"Warning",
+                "style":"Warning"
+            },
+            "Error":{
+                "permission":"Owner",
+                "sound":"Error",
+                "style":"Error"
+            },
+            "Info":{
+                "permission":"Developer",
+                "sound":"None",
+                "style":"Info"
+            }
+        };
+
 }

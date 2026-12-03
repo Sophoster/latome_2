@@ -1,0 +1,8 @@
+function dprint_test() {trace_append("dprint_test");
+
+    dprint("test", "<red>wow its red</red>", "Debug", True);
+    dprint("test", "WARNING", "Warning");
+    dprint("test", "ERROR", "Error");
+    dprint("test", "INFO", "Info");
+
+tr();}
