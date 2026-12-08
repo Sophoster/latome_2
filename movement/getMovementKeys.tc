@@ -1,0 +1,28 @@
+function getMovementKeys(): list[str] {trace_append("getMovementKeys");
+    line movementKeys: list[str] = [];
+    if(player.isMovementKeyPressed(forward="Pressed")) {
+        movementKeys.append("Forward");
+    }
+    if(player.isMovementKeyPressed(backward="Pressed")) {
+        movementKeys.append("Backward");
+    }
+    if(player.isMovementKeyPressed(left="Pressed")) {
+        movementKeys.append("Left");
+    }
+    if(player.isMovementKeyPressed(right="Pressed")) {
+        movementKeys.append("Right");
+    }
+    if(player.isMovementKeyPressed(jump="Pressed")) {
+        movementKeys.append("Jump");
+    }
+    if(player.isMovementKeyPressed(sneak="Pressed")) {
+        movementKeys.append("Sneak");
+    }
+    if(player.isMovementKeyPressed(sprint="Pressed")) {
+        movementKeys.append("Sprint");
+    }
+
+    tr();
+    return movementKeys;
+
+}

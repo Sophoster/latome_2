@@ -1,0 +1,6 @@
+function player_init() {trace_append("player_init");
+
+    declare global "oldMovemenetKeys_%uuid": list[str] = [];
+
+tr();
+}

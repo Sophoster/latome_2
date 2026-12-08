@@ -1,0 +1,16 @@
+function test_set() {trace_append("set_tests");
+
+    line a = [1, 2, 3];
+    line b = [4, 5, 6];
+    dPrint("test", s"With sets %var(a) and %var(b)");
+    dPrint("test", set_intersection(a,b));
+    dPrint("test", set_symmetricDifference(a,b));
+
+    line c = [1, 2, 2, 2, 2, 2, 3];
+    line d = [3, 4, 5];
+    dPrint("test", s"With sets %var(c) and %var(d)");
+    dPrint("test", set_intersection(c,d));
+    dPrint("test", set_symmetricDifference(c,d));
+
+tr();
+}

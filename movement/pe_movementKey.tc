@@ -1,0 +1,17 @@
+playerevent movementKeyChange {trace_newProcess("movementKeyChange");
+
+    line movementKeys = getMovementKeys();
+    line newMovementKeys = detectNewMovementKeys(movementKeys, global "oldMovemenetKeys_%uuid");
+
+    dPrint("test", s"New Keys: %var(newMovementKeys), Old Keys: %var(oldMovemenetKeys_%uuid)"); 
+    
+    global "oldMovemenetKeys_%uuid" = movementKeys;
+
+
+
+    if (newMovementKeys.contains("Jump")) {
+        doubleJump(10, "separate");
+    }
+
+trace_removeProcess(process_id);
+}

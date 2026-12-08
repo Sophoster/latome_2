@@ -1,10 +1,13 @@
 function tests() {trace_append("tests");
     if !(saved tests_enabled == True) {
-        tr();return;
+        tr();
+        return;
     }
 
-    //test_dictionary_referencing();
-    dprint_test();
-    //start trace_tests();
+    //test_dictionaryReferencing();
+    test_dPrint();
+    //start test_trace();
+    test_set();
 
-tr();}
+tr();
+}

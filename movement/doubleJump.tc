@@ -1,0 +1,36 @@
+function doubleJump(power: num = 15, direction: str = "both", powerUp?: num = 5) {trace_append("doubleJump");
+    if (player.isGrounded()) {
+        tr();
+        return;
+    }
+
+    if (player.isSwimming()) {
+        tr();
+        return;
+    }
+
+    if (player.isFlying()) {
+        tr();
+        return;
+    }
+
+    if (direction == "both") {
+        player.launchForward(power, addToCurrentVel="True", axis="Pitch and Yaw");
+    }
+
+    if (direction == "horizontal") {
+        player.launchForward(power, addToCurrentVel="True", axis="Yaw Only");
+    }
+
+    if (direction == "vertical") {
+        player.launchUp(power, addToCurrentVel="True");
+    }
+
+    if (direction == "separate") {
+        player.launchUp(powerUp, addToCurrentVel="True");
+        player.launchForward(power, addToCurrentVel="True", axis="Yaw Only");
+    }
+
+    tr();
+    return;
+}

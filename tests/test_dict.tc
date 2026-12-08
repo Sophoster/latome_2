@@ -1,4 +1,4 @@
-function test_dictionary_referencing() {trace_append("test_dictionary_referencing");
+function test_dictionaryReferencing() {trace_append("test_dictionary_referencing");
 
     line keys = ["key1", "key2"];
     line values = [{"wow":50}, "value2"];
@@ -7,6 +7,7 @@ function test_dictionary_referencing() {trace_append("test_dictionary_referencin
     line entry_to_modify = dict.get(test_dictionary, "key1");
     entry_to_modify = "not the number 50";
 
-    dprint("test", test_dictionary);
+    dPrint("test", test_dictionary);
 
-tr();}
+tr();
+}

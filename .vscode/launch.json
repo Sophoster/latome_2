@@ -13,7 +13,7 @@
             "exportMode": "sendToMinecraft",
             "autoSwitchToDev": true,
             "autoSwitchToPlay": true,
-            "plotSize": 100
+            "plotSize": 50
         }
     ]
 }

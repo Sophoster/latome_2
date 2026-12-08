@@ -1,4 +1,4 @@
-function dprint(
+function dPrint(
     debug_type: str,
     message: any,
     debug_tier?: str = "Debug",

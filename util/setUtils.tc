@@ -1,0 +1,31 @@
+function set_intersection(a: list, b: list): list {trace_append("set_intersection");
+
+    line a_prime = a;
+    a_prime.removeValue(b);
+    a.removeValue(a_prime);
+
+    line b_prime = b;
+    b_prime.removeValue(a);
+    b.removeValue(b_prime);
+
+    a.appendList(b);
+
+    tr();
+    return a.removeDuplicates();
+
+}
+
+function set_symmetricDifference(a: list, b: list): list {trace_append("set_difference");
+
+    line a_prime = a;
+    a_prime.removeValue(b);
+
+    line b_prime = b;
+    b_prime.removeValue(a);
+
+    a_prime.appendList(b_prime);
+
+    tr();
+    return a_prime.removeDuplicates();
+
+}
