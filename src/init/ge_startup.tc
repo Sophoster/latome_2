@@ -2,7 +2,8 @@ gameevent startup {
     init();
 
     declare saved enabled_debugs = [
-        "test" 
+        "test",
+        "movement",
         //"trace_verbose", 
         //"trace_display"
     ];

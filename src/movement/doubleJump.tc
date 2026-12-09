@@ -1,4 +1,4 @@
-function doubleJump(power: num = 15, direction: str = "both", powerUp?: num = 5) {trace_append("doubleJump");
+function doubleJump(power: num = 15, direction: str = "both", powerUp: num = 5) {trace_append("doubleJump");
     if (player.isGrounded()) {
         tr();
         return;

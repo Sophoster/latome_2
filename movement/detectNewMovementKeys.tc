@@ -1,9 +1,0 @@
-function detectNewMovementKeys(movementKeys: list[str], oldMovementKeys: list[str]): list[str] {trace_append("detectNewMovementKeys");
-
-    line newMovementKeys = movementKeys;
-    newMovementKeys.removeValue(oldMovementKeys);
-
-    tr();
-    return newMovementKeys;
-
-}

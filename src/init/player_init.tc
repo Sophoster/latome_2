@@ -1,0 +1,9 @@
+function player_init() {trace_append("player_init");
+
+    declare global "oldMovemenetKeys_%uuid": list[str] = [];
+    player.setFallingAttribute(attr="Safe fall distance", 1.8);
+    player.setFallingAttribute(attr="Fall damage multiplier", 5);
+    player.setFallingAttribute(attr="Gravity", 0.05);
+
+tr();
+}

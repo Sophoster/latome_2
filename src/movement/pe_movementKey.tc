@@ -1,0 +1,22 @@
+playerevent movementKeyChange {trace_newProcess("movementKeyChange");
+
+    line movementKeys = getMovementKeys();
+    line newMovementKeys = detectNewMovementKeys(movementKeys, global "oldMovemenetKeys_%uuid");
+    line releasedMovementKeys = detectReleasedMovementKeys(movementKeys, global "oldMovemenetKeys_%uuid");
+
+    dPrint("movement", s"New Keys: %var(newMovementKeys), Released Keys: %var(releasedMovementKeys), Old Keys: %var(oldMovemenetKeys_%uuid)"); 
+    
+    global "oldMovemenetKeys_%uuid" = movementKeys;
+
+
+
+    if (newMovementKeys.contains("Jump")) {
+        doubleJump(10, "separate", 2);
+    }
+
+    if (player.fallDistance >= 1.8) {
+        player.sendTitle(s"<red> uh oh</red>", s"", 5, 0, 0);
+    }
+
+trace_removeProcess(process_id);
+}
