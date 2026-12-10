@@ -5,9 +5,11 @@ function tests() {trace_append("tests");
     }
 
     //test_dictionaryReferencing();
-    test_dPrint();
+    //test_dPrint();
     //start test_trace();
-    test_set();
+    //test_set();
+    test_convertBase();
+    //dPrint("test", 10%3);
 
 tr();
 }

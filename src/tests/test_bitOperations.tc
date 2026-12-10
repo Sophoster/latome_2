@@ -1,0 +1,7 @@
+function test_bitOperations(operation: str, input1: num, input2: num): num {trace_append("test_bitOperations");
+
+    line output = num.bitwise(input1, input2, operator=operation, bitPrecision="Default");
+
+    tr();
+    return output;
+}

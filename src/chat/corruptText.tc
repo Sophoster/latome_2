@@ -1,0 +1,30 @@
+function corruptText(input: str, corruption_chance: num = 20): str {trace_append("corruptText");
+
+    /** any corruption chance over 50 actually decreases the randomness of the resulting message. a corruption chance of 100 will make the message full decodable */
+
+    line decimal_bytes = input.toBytes(charset="UTF-8", signed="False");
+    line corrupted_bytes: list[num] = [];
+
+    for (line decimal_byte of decimal_bytes) {
+
+        line binary_length = decimal_byte.log(2).ceil();
+        line sum = 0;
+
+        repeat (line position to binary_length) {
+
+            line bit = 0;
+            if (n"%random(0,99)" < corruption_chance) {
+                bit = 1;
+            }
+
+            sum += bit << position;
+
+        }
+
+        corrupted_bytes.append(decimal_byte ^ sum);
+
+    }
+
+    tr();
+    return str.fromBytes(corrupted_bytes);
+}

@@ -1,0 +1,18 @@
+function corruptChat(message: str, max_corruption: num = 50, max_distance: num = 200, distance_exponent: num = 3): num {
+
+    for (line player of game.plotPlayerNames) {
+        select playersByName(player);
+
+        line distance = loc.getDistance(default.eyeLocation, selected.eyeLocation);
+        line corruption_chance = num.min(max_corruption, ((distance/max_distance)**distance_exponent)*max_corruption);
+
+        line corrupted_message = corruptText(message, corruption_chance);
+        selected.sendMessage(corrupted_message);
+
+        static(corruption_chance);
+
+        //dPrint("test", "Player: %var(player), Corruption chance: %var(corruption_chance), Distance: %var(distance), Corruption factor: %var(corruption_factor), Quotient: %var(quotient), Quotient after exponent: %var(quotient_after_exponent)");
+
+    }
+
+}

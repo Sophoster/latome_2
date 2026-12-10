@@ -1,19 +1,21 @@
-function detectNewMovementKeys(movementKeys: list[str], oldMovementKeys: list[str]): list[str] {trace_append("detectNewMovementKeys");
+function detectMovementKeyChanges(): list[str], list[str] {trace_append("detectMovementKeyChanges");
 
-    line newMovementKeys = movementKeys;
-    newMovementKeys.removeValue(oldMovementKeys);
+    line pressedMovementKeys: list[str] = [];
+    line releasedMovementKeys: list[str] = [];
+
+    for (line key of movementKeyButtons) {
+        //print(key);
+        if (event.movementKeyEquals(action="Just pressed", key=key)) {
+            pressedMovementKeys.append(movementKeyButtonsToNames[key]);
+            continue;
+        }
+
+        if (event.movementKeyEquals(action="Just released", key=key)) {
+            releasedMovementKeys.append(movementKeyButtonsToNames[key]);
+        }
+    }
 
     tr();
-    return newMovementKeys;
-
-}
-
-function detectReleasedMovementKeys(movementKeys: list[str], oldMovementKeys: list[str]): list[str] {trace_append("detectReleasedMovementKeys");
-
-    line releasedMovementKeys = oldMovementKeys;
-    releasedMovementKeys.removeValue(movementKeys);
-
-    tr();
-    return releasedMovementKeys;
-
+    dPrint("movement", "Pressed: %var(pressedMovementKeys), Released: %var(releasedMovementKeys)");
+    return pressedMovementKeys, releasedMovementKeys;
 }

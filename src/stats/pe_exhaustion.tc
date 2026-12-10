@@ -1,0 +1,3 @@
+playerevent exhaustion {
+    event.cancel();
+}

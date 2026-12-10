@@ -1,0 +1,18 @@
+function test_incorrectTypes() {
+    line test: list[num] = [];
+
+    test.append("waluigi");
+    test.appendList(["glorpzalog"]);
+    test.insert(4, loc(2, 2, 2));
+
+
+    line dict_test: dict[num];
+    
+    dict_test.append({"zeep!": "zop"});
+    dict_test.set("zop :(", pot("absorption", 203, -020000));
+
+    dict.set(dict_test, "my oh my", "thats not a number!");
+    line gleep: num = 4;
+    //line zorp: num = gleep++;
+    gleep++;
+}

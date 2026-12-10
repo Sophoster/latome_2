@@ -1,0 +1,7 @@
+playerevent chat {
+
+    event.cancel();
+
+    corruptChat(str.setToString("%default: ", event.message), 25);
+
+}

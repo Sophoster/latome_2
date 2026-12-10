@@ -1,0 +1,22 @@
+// Converts from decimal to a base in [2, 10]
+
+
+function convertBase(decimal: num, base?: num = 2): list[num] {trace_append("convertBase");
+    
+    line output: list[num] = [];
+
+    while (decimal != 0) {
+
+        output.append(decimal%base);
+
+        dPrint("test", "Decimal: %var(decimal), Output: %var(output), Step: %var(step)");
+
+        decimal = num.floor(decimal/base);
+
+    }
+
+    output = output.reverse() as list[num];
+
+    tr();
+    return output;
+}

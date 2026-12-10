@@ -1,0 +1,7 @@
+function test_convertBase() {trace_append("test_convertBase");
+
+    line returned_number = convertBase(200, 2);
+    print(returned_number);
+
+    tr();
+}
