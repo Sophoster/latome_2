@@ -1,5 +1,5 @@
 function tests() {trace_append("tests");
-    if !(saved tests_enabled == True) {
+    if !(tests_enabled == True) {
         tr();
         return;
     }
