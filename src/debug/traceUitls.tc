@@ -36,7 +36,12 @@ function trace_newProcess(process_name: str) {
     dPrint("trace_verbose", "Started tracing process %var(process_id) (%var(process_name))");
 }
 
-function trace_display(process_id_to_display: str) {
+function trace_display(process_id_to_display: str): dict {
+    
+    if !(tracebacks.hasKey(process_id_to_display)) {
+        return code(False, "Unknown process ID");
+    }
+
     line trace_to_display = tracebacks[process_id_to_display];
     line trace_message = trace_to_display.join(".");
     line process_name_to_display = trace_to_display[1];
@@ -44,7 +49,11 @@ function trace_display(process_id_to_display: str) {
     dPrint("trace_display", "Process: %var(process_id_to_display) (%var(process_name_to_display)): %var(trace_message)", "Info");
 }
 
-function trace_removeProcess(process_id_to_remove?: str = process_id) {
+function trace_removeProcess(process_id_to_remove?: str = process_id): dict {
+
+    if !(tracebacks.hasKey(process_id_to_remove)) {
+        return code(False, "Unknown process ID");
+    }
 
     tracebacks.remove(process_id_to_remove);
 

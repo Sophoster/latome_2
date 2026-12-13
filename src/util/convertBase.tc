@@ -1,22 +1,58 @@
-// Converts from decimal to a base in [2, 10]
+// Converts from decimal to a base not less than 2
 
 
-function convertBase(decimal: num, base?: num = 2): list[num] {trace_append("convertBase");
+function convertBase(decimal: num, base?: num = 2): list[num], dict {trace_append("convertBase");
+
+    if (base < 2) {
+        tr();
+        return [], code(False, "Base less than 2");
+    }
+
+    if (decimal == 0) {
+        tr();
+        return [0], code();
+    }
+
+    if (isInt(decimal) == False) {
+        tr();
+        return [], code(False, "Input must be an integer");
+    }
+
+    if (isInt(base) == False) {
+        tr();
+        return [], code(False, "Base must be an integer");
+    }
+
+    line multiplier = 1;
+    if (decimal < 0) {
+        print("negative");
+        multiplier = -1;
+        decimal = decimal.abs();
+    }
+
     
     line output: list[num] = [];
 
     while (decimal != 0) {
 
-        output.append(decimal%base);
+        output.append(multiplier*decimal%base);
 
         dPrint("test", "Decimal: %var(decimal), Output: %var(output), Step: %var(step)");
 
         decimal = num.floor(decimal/base);
 
+        if (decimal < 0) {
+            tr();
+            return [], code(False, "Decimal became negative. Input too high?");
+        }
+
+        if (isInt(decimal) == False) {
+            tr();
+            return [], code(False, "Decimal became not an integer. Input too high?");
+        }
+
     }
 
-    output = output.reverse() as list[num];
-
     tr();
-    return output;
+    return output.reverse() as list[num], code();
 }

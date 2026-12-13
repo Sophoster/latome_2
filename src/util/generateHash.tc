@@ -1,0 +1,57 @@
+/*
+DF is dumb and stoopy because it doesn't let you get an item's NBT data directly.
+As such, generateHash may produce the same hash for different items because
+I only account for itam tags, not every component.
+*/
+
+function generateHash(data: any): num {trace_append("generateHash");
+
+    line input_type = getType(data);
+    line json = "";
+
+    if (list.contains([
+            "Number", 
+            "String", 
+            "List", 
+            "Dictionary"
+        ], input_type)) {
+
+        json = var.toJSON(data as num);
+    }
+
+    if (list.contains([
+            "Styled Text", 
+            "Location", 
+            "Potion effect", 
+            "Sound", 
+            "Particle", 
+            "Vector", 
+            "Dialog"
+        ], input_type)) {
+
+        json = str.setToString(data);
+    }
+
+    if (input_type == "Item") {
+        json = var.toJSON(item.getAllTags(data as item));
+    }
+
+    if (input_type == "Styled Text") {
+        json = var.toJSON(txt.getExpression(data as txt));
+    }
+
+    line bytes = str.toBytes(json);
+
+    line byte_index = 0;
+    line previous_byte = bytes.pop();
+    for (line byte of bytes) {
+        byte_index++;
+        byte = byte << 5 ^ previous_byte << previous_byte % byte_index;
+        bytes[byte_index] = byte;
+        previous_byte = byte;
+    }
+
+
+    tr();
+    return num.add(bytes);
+}

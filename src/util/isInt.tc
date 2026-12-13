@@ -1,0 +1,7 @@
+function isInt(input: num): num {
+    if (input.floor() == input) {
+        return True;
+    }
+
+    return False;
+}

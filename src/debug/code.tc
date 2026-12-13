@@ -1,0 +1,5 @@
+function code (success: num = True, reason?: str = "none"): {success: num, reason: str} {
+    
+    return {"success": success, "reason": reason};
+
+}

@@ -5,7 +5,7 @@ function init {
 
     declare global default_max_cpu: num = 70;
 
-    declare saved enabled_debugs = [
+    declare saved enabled_debugs: list[str] = [
         "test",
         //"movement",
         //"trace_verbose", 
@@ -46,6 +46,5 @@ function init {
         declare global movementKeyButtonsToNames: dict[str] = dict.create(movementKeyButtons, movementKeyNames);
 
         trace_initialize();
-
 
 }

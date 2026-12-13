@@ -1,0 +1,7 @@
+function test_isInt() {trace_append("test_isInt");
+    for (line test_number of [0, 0.0, 1, 1.5, -1, -1.5, 101.002]) {
+        dPrint("test", str.setToString(test_number, ": ", isInt(test_number)));
+    }
+
+    tr();
+}

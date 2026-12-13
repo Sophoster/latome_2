@@ -4,7 +4,8 @@ playerevent movementKeyChange {trace_newProcess("movementKeyChange");
     line pressedMovementKeys, line releasedMovementKeys = detectMovementKeyChanges();
 
     if (pressedMovementKeys.contains("Jump")) {
-        doubleJump(10, "separate", 2);
+        line successfulDJ = doubleJump(10, "separate", 2);
+        dPrint("movement", successfulDJ);
     }
 
     if (player.fallDistance >= 1.8) {

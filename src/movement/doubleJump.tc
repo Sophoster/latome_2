@@ -1,17 +1,17 @@
-function doubleJump(power: num = 15, direction: str = "both", powerUp: num = 5) {trace_append("doubleJump");
+function doubleJump(power: num = 15, direction: str = "both", powerUp: num = 5): dict {trace_append("doubleJump");
     if (player.isGrounded()) {
         tr();
-        return;
+        return code(False, "isGrounded");
     }
 
     if (player.isSwimming()) {
         tr();
-        return;
+        return code(False, "isSwimming");
     }
 
     if (player.isFlying()) {
         tr();
-        return;
+        return code(False, "isFlying");
     }
 
     if (direction == "both") {
@@ -32,5 +32,5 @@ function doubleJump(power: num = 15, direction: str = "both", powerUp: num = 5) 
     }
 
     tr();
-    return;
+    return code();
 }

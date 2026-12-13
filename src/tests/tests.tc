@@ -8,8 +8,9 @@ function tests() {trace_append("tests");
     //test_dPrint();
     //start test_trace();
     //test_set();
-    test_convertBase();
-    //dPrint("test", 10%3);
+    //test_convertBase();
+    //test_isInt();
+    test_generateHash();
 
 tr();
 }

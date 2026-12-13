@@ -1,4 +1,4 @@
-function test_incorrectTypes() {
+function test_incorrectTypes() {trace_append("test_incorrectTypes");
     line test: list[num] = [];
 
     test.append("waluigi");
@@ -15,4 +15,13 @@ function test_incorrectTypes() {
     line gleep: num = 4;
     //line zorp: num = gleep++;
     gleep++;
+
+    /*
+    line list_var: list[num] = [];
+    list_var = list_var.sort();
+    list_var = list_var.randomize();
+    list_var = list_var.reverse();
+    */
+
+    tr();
 }

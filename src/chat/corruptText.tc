@@ -1,4 +1,4 @@
-function corruptText(input: str, corruption_chance: num = 20): str {trace_append("corruptText");
+function corruptText(input: str, corruption_chance: num = 20): str, dict {trace_append("corruptText");
 
     /** any corruption chance over 50 actually decreases the randomness of the resulting message. a corruption chance of 100 will make the message full decodable */
 
@@ -26,5 +26,5 @@ function corruptText(input: str, corruption_chance: num = 20): str {trace_append
     }
 
     tr();
-    return str.fromBytes(corrupted_bytes);
+    return str.fromBytes(corrupted_bytes), code();
 }
