@@ -2,7 +2,7 @@ playerevent chat {trace_newProcess("chat");
 
     event.cancel();
 
-    corruptChat(str.setToString("%default: ", event.message), 25, 200, 2);
+    corruptChat(str.setToString("%default: ", event.message), 15, 500, 3);
 
 
     trace_removeProcess(process_id);

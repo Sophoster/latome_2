@@ -1,0 +1,11 @@
+function test_colorString() {trace_append("test_colorString");
+
+    /*for (line test_string of ["c{wow}", "hello there c{", "c{eeee\n}", "{ewwdadc{e}", "c{c{c}}}", "{c}", "c{aqua} c{brown}, c{"]) {
+        colorString(test_string);
+    }*/
+
+    line colored_string, line color_code = colorString("<gradient:c{aqua}:c{brown}>hi hello how do you do today");
+    print(colored_string);
+
+tr();
+}

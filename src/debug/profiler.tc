@@ -1,0 +1,28 @@
+function profiler_start(profile_name: str): dict {
+
+    if (active_profilers.hasKey(profile_name)) {
+        return code(False, "Profiler with that name already running");
+    }
+
+    active_profilers[profile_name] = game.microsecondsSinceStartup;
+
+}
+
+function profiler_end(profile_name: str): num, dict {
+
+    if !(active_profilers.hasKey(profile_name)) {
+        return 0, code(False, "No profiler with that name exists");
+    }
+
+    line profile_time = game.microsecondsSinceStartup - active_profilers[profile_name];
+
+    active_profilers.remove(profile_name);
+
+    dPrint("profiler", "<c{profiler}>Profiler: %var(profile_name) finished in %var(profile_time) microseconds", "Custom", True);
+
+    return profile_time, code();
+}
+
+function profiler_initialize() {
+    declare global active_profilers: {num...} = {};
+}

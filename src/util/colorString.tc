@@ -1,0 +1,19 @@
+function colorString(string: str): txt, dict {
+
+    line format_strings = string.getAllRegexMatches("(c\\{.*?})");
+
+    for (line format_string of format_strings) {
+
+        line length = format_string.len();
+        line color = format_string.trim(3, length-1);
+
+        if !(db_color.hasKey(color)) {
+            continue;
+        }
+
+        string = string.replace(format_string, db_color[color]);
+    }
+
+    return txt.parseExpression(string, allowed="Dynamic"), code();
+
+}

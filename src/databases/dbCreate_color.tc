@@ -1,0 +1,8 @@
+function dbCreate_colors() {
+    declare global db_color: {str...} = {
+        "profiler": "#85b6af",
+        "trace": "#577691",
+        "aqua": "#00FFFF",
+        "brown": "#885522"
+    };
+}

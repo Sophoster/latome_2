@@ -4,10 +4,14 @@ function trace_initialize() {
 }
 
 function trace_append(parent: str) {
-    dPrint("trace_verbose", "New Parent: %var(parent)");
+    if (trace_enabled == False) {
+        return;
+    }
+
+    dPrint("trace_verbose", "<c{trace}>New Parent: %var(parent)", "Custom", True);
     if (trace.len() == 0) {
         trace = [parent];
-        dPrint("trace_verbose", "Length = 0: %var(trace)");
+        dPrint("trace_verbose", "<c{trace}>Length = 0: %var(trace)", "Custom", True);
         tracebacks[process_id] = trace;
         return;
     }
@@ -16,7 +20,7 @@ function trace_append(parent: str) {
     trace.append(last_parent);
 
     if (last_parent == parent) {
-        dPrint("trace_verbose", "Last Parent = New Parent: %var(parent)");
+        dPrint("trace_verbose", "<c{trace}>Last Parent = New Parent: %var(parent)", "Custom", True);
         return;
     }
 
@@ -24,19 +28,26 @@ function trace_append(parent: str) {
     tracebacks[process_id] = trace;
 }
 
-function trace_newProcess(process_name: str) {
-    declare local process_name = process_name;
+function trace_newProcess(line_process_name: str) {
+    if (trace_enabled == False) {
+        return;
+    }
 
-    highest_process_id += 1;
+    declare local process_name = line_process_name;
+
+    highest_process_id++;
     declare local process_id = str.setToString(highest_process_id);
 
     declare local trace: list[str] = [process_name];
 
     tracebacks[process_id] = trace;
-    dPrint("trace_verbose", "Started tracing process %var(process_id) (%var(process_name))");
+    dPrint("trace_verbose", "<c{trace}>Started tracing process %var(process_id) (%var(process_name))", "Custom", True);
 }
 
 function trace_display(process_id_to_display: str): dict {
+    if (trace_enabled == False) {
+        return;
+    }
     
     if !(tracebacks.hasKey(process_id_to_display)) {
         return code(False, "Unknown process ID");
@@ -46,23 +57,30 @@ function trace_display(process_id_to_display: str): dict {
     line trace_message = trace_to_display.join(".");
     line process_name_to_display = trace_to_display[1];
 
-    dPrint("trace_display", "Process: %var(process_id_to_display) (%var(process_name_to_display)): %var(trace_message)", "Info");
+    dPrint("trace_display", "<c{trace}>Process: %var(process_id_to_display) (%var(process_name_to_display)): %var(trace_message)", "Custom", True);
 }
 
 function trace_removeProcess(process_id_to_remove?: str = process_id): dict {
+    if (trace_enabled == False) {
+        return;
+    }
 
     if !(tracebacks.hasKey(process_id_to_remove)) {
         return code(False, "Unknown process ID");
     }
 
+    line process_name_to_remove = tracebacks[process_id_to_remove][1];
     tracebacks.remove(process_id_to_remove);
 
-    dPrint("trace_verbose", "Removed process %var(process_id_to_remove)");
+    dPrint("trace_verbose", "<c{trace}>Removed process %var(process_id_to_remove) (%var(process_name_to_remove))", "Custom", True);
 }
 
 function tr() {
+    if (trace_enabled == False) {
+        return;
+    }
     line returning_function = trace.pop();
     tracebacks[process_id] = trace;
 
-    dPrint("trace_verbose", "Returning %var(returning_function)");
+    dPrint("trace_verbose", "<c{trace}>Returning %var(returning_function)", "Custom", True);
 }

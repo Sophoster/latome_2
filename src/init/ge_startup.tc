@@ -1,6 +1,7 @@
 gameevent startup {
     init();
 
+    profiler_start("startup");
     trace_newProcess("startup");
 
     tests();

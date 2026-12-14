@@ -7,12 +7,11 @@ function init {
 
     declare saved enabled_debugs: list[str] = [
         "test",
+        "profiler",
         //"movement",
-        //"trace_verbose", 
-        //"trace_display"
+        "trace_verbose", 
+        "trace_display"
     ];
-
-    declare saved tests_enabled = True;
 
     declare global debug_tiers: {{
         permission: str, 
@@ -37,14 +36,26 @@ function init {
                 "permission":"Developer",
                 "sound":"None",
                 "style":"Info"
+            },
+            "Custom": {
+                "permission":"Developer",
+                "sound":"None",
+                "style":"Custom"
             }
         };
+
+        declare saved tests_enabled = True;
 
         declare global movementKeyNames: list[str] = ["Forward", "Backward", "Left", "Right", "Jump", "Sneak", "Sprint"];
         declare global movementKeyButtons: list[str] = ["Forward (W)", "Backward (S)", "Left (A)", "Right (D)", "Jump (Space)", "Sneak (Left Shift)", "Sprint (Left Control)"];
         declare global movementKeyNamesToButtons: dict[str] = dict.create(movementKeyNames, movementKeyButtons);
         declare global movementKeyButtonsToNames: dict[str] = dict.create(movementKeyButtons, movementKeyNames);
 
+        declare saved trace_enabled = False;
+
         trace_initialize();
+        profiler_initialize();
+
+        dbCreate_colors();
 
 }
