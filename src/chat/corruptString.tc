@@ -4,7 +4,7 @@ rate of flippage increases with corruption_chance
 if corruption_chance > 50, more bits will be flipped than unflipped, making it less random
 */
 
-function corruptText(input: str, corruption_chance: num = 20): str, dict {trace_append("corruptText");
+function corruptString(input: str, corruption_chance: num = 20): str, dict {trace_append("corruptString");
 
     line decimal_bytes = input.toBytes(charset="UTF-8", signed="False");
     line corrupted_bytes: list[num] = [];

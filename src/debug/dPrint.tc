@@ -9,17 +9,19 @@ function dPrint(
     debug_tier?: str = "Custom"
 ) 
 {
-    if (saved enabled_debugs.contains(debug_type)) {
-        if (parse == True) {
-            message = colorString(str.setToString(message));
-        }
-        
-        line debug_stylization = debug_tiers[debug_tier];
-        line highlighting = debug_stylization["highlighting"];
-        line permission = debug_stylization["permission"];
-        line sound = debug_stylization["sound"];
-        line style = debug_stylization["style"];
-
-        print(message, permission=permission, sound=sound, style=style);
+    if !(saved enabled_debugs.contains(debug_type)) {
+        return;
     }
+
+    if (parse == True) {
+        message = colorString(str.setToString(message));
+    }
+    
+    line debug_stylization = debug_tiers[debug_tier];
+    line highlighting = debug_stylization["highlighting"];
+    line permission = debug_stylization["permission"];
+    line sound = debug_stylization["sound"];
+    line style = debug_stylization["style"];
+
+    print(message, permission=permission, sound=sound, style=style);
 }

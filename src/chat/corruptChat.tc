@@ -10,7 +10,7 @@ function corruptChat(message: str, max_corruption: num = 50, max_distance: num =
         line distance = loc.getDistance(default.eyeLocation, selected.eyeLocation);
         line corruption_chance = num.min(max_corruption, ((distance/max_distance)**distance_exponent)*max_corruption);
 
-        line corrupted_message = corruptText(message, corruption_chance);
+        line corrupted_message = corruptString(message, corruption_chance);
         selected.sendMessage(corrupted_message);
     }
 
