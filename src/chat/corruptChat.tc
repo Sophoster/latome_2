@@ -1,3 +1,7 @@
+/*
+smoothly increases the rate of bit corruption on a chat message depending on the distance between players
+*/
+
 function corruptChat(message: str, max_corruption: num = 50, max_distance: num = 200, distance_exponent: num = 3): dict {trace_append("corruptChat");
 
     for (line player of game.plotPlayerNames) {
@@ -8,9 +12,6 @@ function corruptChat(message: str, max_corruption: num = 50, max_distance: num =
 
         line corrupted_message = corruptText(message, corruption_chance);
         selected.sendMessage(corrupted_message);
-
-        //dPrint("test", "Player: %var(player), Corruption chance: %var(corruption_chance), Distance: %var(distance), Corruption factor: %var(corruption_factor), Quotient: %var(quotient), Quotient after exponent: %var(quotient_after_exponent)");
-
     }
 
     tr();

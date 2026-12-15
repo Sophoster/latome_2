@@ -1,3 +1,7 @@
+/*
+creates a list of currently pressed movement keys
+this is used instead of the game value because the game value has a 1 tick delay
+*/
 function getMovementKeys(): list[str] {trace_append("getMovementKeys");
 
     line currentMovementKeys: list[str] = [];

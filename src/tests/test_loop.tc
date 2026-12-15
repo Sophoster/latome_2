@@ -1,0 +1,7 @@
+process test_loop() {trace_newProcess("test_loop");
+    repeat {
+        wait(10);
+    }
+    
+trace_removeProcess("test_loop");
+}

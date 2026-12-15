@@ -1,3 +1,7 @@
+/*
+takes in two sets (list with only distinct elements)
+https://en.wikipedia.org/wiki/Intersection_(set_theory)
+*/
 function set_intersection(a: list, b: list): list {trace_append("set_intersection");
 
     line a_prime = a;
@@ -15,6 +19,9 @@ function set_intersection(a: list, b: list): list {trace_append("set_intersectio
 
 }
 
+/*
+https://en.wikipedia.org/wiki/Symmetric_difference
+*/
 function set_symmetricDifference(a: list, b: list): list {trace_append("set_difference");
 
     line a_prime = a;

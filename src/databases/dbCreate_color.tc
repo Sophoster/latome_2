@@ -1,8 +1,18 @@
+/*
+access these colors using the colorString function
+color codes are in the form c{<color name>}
+if you place them in between <>'s you can make a colored text
+*/
+
 function dbCreate_colors() {
     declare global db_color: {str...} = {
         "profiler": "#85b6af",
-        "trace": "#577691",
+        "profiler_dark": "#6f8683",
+        "trace": "#5784ac",
+        "trace_dark": "#738ca2",
         "aqua": "#00FFFF",
-        "brown": "#885522"
+        "brown": "#885522",
+        "movement": "#8ab36b",
+        "movement_dark": "#748468"
     };
 }

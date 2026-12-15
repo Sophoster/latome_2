@@ -1,3 +1,8 @@
+/*
+define most of the player-specific constants
+and also statistics
+*/
+
 function player_init() {trace_append("player_init");
 
     player.setFallingAttribute(attr="Safe fall distance", 1.8);

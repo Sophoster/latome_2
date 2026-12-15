@@ -1,6 +1,10 @@
-function corruptText(input: str, corruption_chance: num = 20): str, dict {trace_append("corruptText");
+/*
+converts the input string into bytes then randomly flips bits in those bytes
+rate of flippage increases with corruption_chance
+if corruption_chance > 50, more bits will be flipped than unflipped, making it less random
+*/
 
-    /** any corruption chance over 50 actually decreases the randomness of the resulting message. a corruption chance of 100 will make the message full decodable */
+function corruptText(input: str, corruption_chance: num = 20): str, dict {trace_append("corruptText");
 
     line decimal_bytes = input.toBytes(charset="UTF-8", signed="False");
     line corrupted_bytes: list[num] = [];

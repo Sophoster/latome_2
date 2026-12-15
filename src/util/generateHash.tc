@@ -1,4 +1,6 @@
 /*
+returns a hopefully unique number for every input
+
 DF is dumb and stoopy because it doesn't let you get an item's NBT data directly.
 As such, generateHash may produce the same hash for different items because
 I only account for itam tags, not every component.

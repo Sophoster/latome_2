@@ -1,6 +1,6 @@
 function test_dPrint() {trace_append("dPrint_test");
 
-    dPrint("test", "<red>wow its red</red>", "Debug", True);
+    dPrint("test", "<red>wow its red</red>", True);
     dPrint("test", "<red>wow its NOT red</red>");
     dPrint("test", "WARNING", "Warning");
     dPrint("test", "ERROR", "Error");

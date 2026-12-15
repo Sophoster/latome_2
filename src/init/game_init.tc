@@ -1,3 +1,8 @@
+/*
+define most of the game's constants here
+database constants are defined in their respective dbCreate() functions at the end of init()
+*/
+
 function init {
 
     declare global True: num = 1;
@@ -9,7 +14,7 @@ function init {
         "test",
         "profiler",
         //"movement",
-        "trace_verbose", 
+        //"trace_verbose", 
         "trace_display"
     ];
 
@@ -51,7 +56,7 @@ function init {
         declare global movementKeyNamesToButtons: dict[str] = dict.create(movementKeyNames, movementKeyButtons);
         declare global movementKeyButtonsToNames: dict[str] = dict.create(movementKeyButtons, movementKeyNames);
 
-        declare saved trace_enabled = False;
+        declare saved trace_enabled = True;
 
         trace_initialize();
         profiler_initialize();

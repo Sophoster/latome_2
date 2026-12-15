@@ -12,6 +12,10 @@ function tests() {trace_append("tests");
     //test_isInt();
     test_generateHash();
     test_colorString();
+    start test_loop();
+    
+    trace_display();
+    trace_display(process_id);
 
 tr();
 }

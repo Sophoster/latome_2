@@ -1,3 +1,7 @@
+/*
+on the movementKeyChange player event, creates a list of keys pressed this event and keys released this event
+*/
+
 function detectMovementKeyChanges(): list[str], list[str] {trace_append("detectMovementKeyChanges");
 
     line pressedMovementKeys: list[str] = [];
@@ -16,6 +20,6 @@ function detectMovementKeyChanges(): list[str], list[str] {trace_append("detectM
     }
 
     tr();
-    dPrint("movement", "Pressed: %var(pressedMovementKeys), Released: %var(releasedMovementKeys)");
+    dPrint("movement", "<c{movement}>[Movement] <c{movement_dark}>Pressed: %var(pressedMovementKeys), Released: %var(releasedMovementKeys)", True);
     return pressedMovementKeys, releasedMovementKeys;
 }

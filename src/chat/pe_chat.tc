@@ -4,6 +4,6 @@ playerevent chat {trace_newProcess("chat");
 
     corruptChat(str.setToString("%default: ", event.message), 15, 500, 3);
 
-
+    
     trace_removeProcess(process_id);
 }

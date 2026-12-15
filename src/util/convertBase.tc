@@ -1,6 +1,12 @@
-// Converts from decimal to a base not less than 2
+/*
+converts from decimal to another base
+returns a list of numbers in increasing order of position
+for example, 10 converted to binary would return [1, 0, 1, 0]
 
-
+the base to convert to must be an integer greater than 1
+the decimal input must be an integer
+if the input is too high, might return an empty list (df is bad)
+*/
 function convertBase(decimal: num, base?: num = 2): list[num], dict {trace_append("convertBase");
 
     if (base < 2) {
@@ -36,8 +42,6 @@ function convertBase(decimal: num, base?: num = 2): list[num], dict {trace_appen
     while (decimal != 0) {
 
         output.append(multiplier*decimal%base);
-
-        dPrint("test", "Decimal: %var(decimal), Output: %var(output), Step: %var(step)");
 
         decimal = num.floor(decimal/base);
 

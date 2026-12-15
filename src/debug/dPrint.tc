@@ -1,12 +1,16 @@
+/*
+prints the message if the specified debug_type is enabled.
+will parse the message if parse is True
+*/
 function dPrint(
     debug_type: str,
     message: any,
-    debug_tier?: str = "Debug",
-    parse_minimessage?: num = False,
+    parse?: num = False,
+    debug_tier?: str = "Custom"
 ) 
 {
     if (saved enabled_debugs.contains(debug_type)) {
-        if (parse_minimessage == True) {
+        if (parse == True) {
             message = colorString(str.setToString(message));
         }
         

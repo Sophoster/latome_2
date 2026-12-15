@@ -1,3 +1,7 @@
+/*
+returns the type of the input
+yes, "effect" in "Potion effect" is intentionally uncapitolized, thats how df displays it
+*/
 function getType(value: any): str {
     for (line type of [
             "Number",

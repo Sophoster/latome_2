@@ -1,17 +1,31 @@
+/*
+if trace_enabled is True, traces will create a list of functions which have been called
+there should only be one trace per process
+create a new trace for a new process using trace_newProcess()
+when defining a function, add trace_append() to the beginning of the function
+
+when returning a function, either before the return action or before the end of the function
+place a tr(). only do this if you called trace_append() in that function.
+
+call trace_endProcess once a process ends.
+
+trace_display can be used to display just one process's trace, or all active ones if no process name is specified.
+*/
+
+
 function trace_initialize() {
     declare global tracebacks: {list[str]...} = {};
     declare global highest_process_id = 0;
 }
 
 function trace_append(parent: str) {
-    if (trace_enabled == False) {
+    if !(trace_enabled == True) {
         return;
     }
 
-    dPrint("trace_verbose", "<c{trace}>New Parent: %var(parent)", "Custom", True);
+    dPrint("trace_verbose", "<c{trace}>[Trace] <c{trace_dark}>Tracing new parent: %var(parent)", True);
     if (trace.len() == 0) {
         trace = [parent];
-        dPrint("trace_verbose", "<c{trace}>Length = 0: %var(trace)", "Custom", True);
         tracebacks[process_id] = trace;
         return;
     }
@@ -20,7 +34,6 @@ function trace_append(parent: str) {
     trace.append(last_parent);
 
     if (last_parent == parent) {
-        dPrint("trace_verbose", "<c{trace}>Last Parent = New Parent: %var(parent)", "Custom", True);
         return;
     }
 
@@ -29,7 +42,7 @@ function trace_append(parent: str) {
 }
 
 function trace_newProcess(line_process_name: str) {
-    if (trace_enabled == False) {
+    if !(trace_enabled == True) {
         return;
     }
 
@@ -41,12 +54,17 @@ function trace_newProcess(line_process_name: str) {
     declare local trace: list[str] = [process_name];
 
     tracebacks[process_id] = trace;
-    dPrint("trace_verbose", "<c{trace}>Started tracing process %var(process_id) (%var(process_name))", "Custom", True);
+    dPrint("trace_verbose", "<c{trace}>[Trace] <c{trace_dark}>Started tracing process %var(process_id) (%var(process_name))", True);
 }
 
-function trace_display(process_id_to_display: str): dict {
-    if (trace_enabled == False) {
-        return;
+function trace_display(process_id_to_display?: str): dict {
+    if !(trace_enabled == True) {
+        return code(False, "Trace disabled");
+    }
+
+    if !(var.exists(process_id_to_display)) {
+        dPrint("trace_display", "<c{trace}>[Trace] <c{trace_dark}>All traces: %var(tracebacks)", True);
+        return code();
     }
     
     if !(tracebacks.hasKey(process_id_to_display)) {
@@ -57,11 +75,11 @@ function trace_display(process_id_to_display: str): dict {
     line trace_message = trace_to_display.join(".");
     line process_name_to_display = trace_to_display[1];
 
-    dPrint("trace_display", "<c{trace}>Process: %var(process_id_to_display) (%var(process_name_to_display)): %var(trace_message)", "Custom", True);
+    dPrint("trace_display", "<c{trace}>[Trace] <c{trace_dark}>Process: %var(process_id_to_display) (%var(process_name_to_display)): %var(trace_message)", True);
 }
 
 function trace_removeProcess(process_id_to_remove?: str = process_id): dict {
-    if (trace_enabled == False) {
+    if !(trace_enabled == True) {
         return;
     }
 
@@ -72,15 +90,15 @@ function trace_removeProcess(process_id_to_remove?: str = process_id): dict {
     line process_name_to_remove = tracebacks[process_id_to_remove][1];
     tracebacks.remove(process_id_to_remove);
 
-    dPrint("trace_verbose", "<c{trace}>Removed process %var(process_id_to_remove) (%var(process_name_to_remove))", "Custom", True);
+    dPrint("trace_verbose", "<c{trace}>[Trace] <c{trace_dark}>Removed process %var(process_id_to_remove) (%var(process_name_to_remove))", True);
 }
 
 function tr() {
-    if (trace_enabled == False) {
+    if !(trace_enabled == True) {
         return;
     }
     line returning_function = trace.pop();
     tracebacks[process_id] = trace;
 
-    dPrint("trace_verbose", "<c{trace}>Returning %var(returning_function)", "Custom", True);
+    dPrint("trace_verbose", "<c{trace}>[Trace] <c{trace_dark}>Returning %var(returning_function)", True);
 }

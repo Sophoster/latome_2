@@ -1,3 +1,9 @@
+/*
+profilers count the microseconds between profiler_start being called and profiler_end being called
+only one profiler of a given name can be active at once
+profiler_start and profiler_end don't have to be called in the same process
+*/
+
 function profiler_start(profile_name: str): dict {
 
     if (active_profilers.hasKey(profile_name)) {
@@ -18,7 +24,7 @@ function profiler_end(profile_name: str): num, dict {
 
     active_profilers.remove(profile_name);
 
-    dPrint("profiler", "<c{profiler}>Profiler: %var(profile_name) finished in %var(profile_time) microseconds", "Custom", True);
+    dPrint("profiler", "<c{profiler}>[Profiler] <c{profiler_dark}>Profiler: %var(profile_name) finished in %var(profile_time) microseconds", True);
 
     return profile_time, code();
 }
