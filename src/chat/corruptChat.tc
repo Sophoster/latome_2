@@ -2,9 +2,9 @@
 smoothly increases the rate of bit corruption on a chat message depending on the distance between players
 */
 
-function corruptChat(message: str, max_corruption: num = 50, max_distance: num = 200, distance_exponent: num = 3): dict {trace_append("corruptChat");
+function corruptChat(message: str, players: list[str], max_corruption: num = 50, max_distance: num = 200, distance_exponent: num = 3): dict {trace_append("corruptChat");
 
-    for (line player of game.plotPlayerNames) {
+    for (line player of players) {
         select playersByName(player);
 
         line distance = loc.getDistance(default.eyeLocation, selected.eyeLocation);

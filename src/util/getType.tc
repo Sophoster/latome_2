@@ -6,16 +6,16 @@ function getType(value: any): str {
     for (line type of [
             "Number",
             "String",
+            "List",
+            "Dictionary",
             "Styled Text",
+            "Vector",
             "Location",
             "Item",
-            "List",
-            "Potion effect",
             "Sound",
             "Particle",
-            "Vector",
-            "Dictionary",
-            "Dialog"
+            "Dialog",
+            "Potion effect"
         ]) {
 
         if (var.isType(value, type=line type)) {

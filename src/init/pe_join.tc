@@ -3,4 +3,5 @@ playerevent join {trace_newProcess("join");
     player_init();
 
     trace_removeProcess(process_id);
+
 }
