@@ -1,0 +1,40 @@
+function log_initialize() {
+
+    declare global game_log: list[str] = [];
+
+}
+
+function log_write(message: str) {
+
+    if (game_log.len() >= max_log_length) {
+        game_log.remove(1);
+    }
+
+    if (log_time == True) {
+        line formatted_time = str.formatTimestamp(game.timestamp, format="Custom", "[hh:mm:ss]");
+
+        message = str.setToString(formatted_time, message, merging="Add spaces");
+    }
+
+    game_log.append(message);
+}
+
+function log_view() {
+    line line_width: num = 300;
+
+    line log_dialog: dialog = dialog.create("log_view", s"Game Log", canClose="True", type="Notice");
+    line spaced_messages: list[str] = [];
+
+    log_dialog.addTextInput("command", s"", 800, 1000, 100, 64, showLabel="False");
+
+    for (line message of game_log) {
+        line spaces = line_width - message.len();
+        line spaces_string = " ".repeat(spaces);
+
+        spaced_messages.append("%var(message)%var(spaces_string)");
+        log_dialog.addBodyText(txt.parseExpression("%var(message)%var(spaces_string)"), 800);
+
+    }
+
+    player.openDialog(log_dialog);
+}

@@ -1,0 +1,3 @@
+playerevent sneak {
+    log_view();
+}

@@ -6,6 +6,7 @@ function dPrint(
     debug_type: str,
     message: any,
     parse?: num = False,
+    send?: num = False,
     debug_tier?: str = "Custom"
 ) 
 {
@@ -16,7 +17,14 @@ function dPrint(
     if (parse == True) {
         message = colorString(str.setToString(message));
     }
-    
+
+    line converted_message = convertToString(message);
+    log_write(converted_message);
+
+    if (send == False) {
+        return;
+    }
+
     line debug_stylization = debug_tiers[debug_tier];
     line highlighting = debug_stylization["highlighting"];
     line permission = debug_stylization["permission"];

@@ -4,27 +4,28 @@ only one profiler of a given name can be active at once
 profiler_start and profiler_end don't have to be called in the same process
 */
 
-function profiler_start(profile_name: str): dict {
+function profiler_start(profiler_name: str): dict {
 
-    if (active_profilers.hasKey(profile_name)) {
+    if (active_profilers.hasKey(profiler_name)) {
         return code(False, "Profiler with that name already running");
     }
 
-    active_profilers[profile_name] = game.microsecondsSinceStartup;
+    active_profilers[profiler_name] = game.microsecondsSinceStartup;
+    dPrint("profiler", "<c{profiler}>[Profiler] <c{profiler_dark}>%var(profiler_name) started at time %entry(active_profilers,%var(profiler_name)) microseconds", True);
 
 }
 
-function profiler_end(profile_name: str): num, dict {
+function profiler_end(profiler_name: str): num, dict {
 
-    if !(active_profilers.hasKey(profile_name)) {
+    if !(active_profilers.hasKey(profiler_name)) {
         return 0, code(False, "No profiler with that name exists");
     }
 
-    line profile_time = game.microsecondsSinceStartup - active_profilers[profile_name];
+    line profile_time = game.microsecondsSinceStartup - active_profilers[profiler_name];
 
-    active_profilers.remove(profile_name);
+    active_profilers.remove(profiler_name);
 
-    dPrint("profiler", "<c{profiler}>[Profiler] <c{profiler_dark}>Profiler: %var(profile_name) finished in %var(profile_time) microseconds", True);
+    dPrint("profiler", "<c{profiler}>[Profiler] <c{profiler_dark}>%var(profiler_name) finished in %var(profile_time) microseconds", True);
 
     return profile_time, code();
 }

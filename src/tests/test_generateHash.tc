@@ -2,8 +2,11 @@ function test_generateHash() {trace_append("test_generateHash");
     profiler_start("test_generateHash");
 
     profiler_start("test_generateHash");
+
     dPrint("test", generateHash(litem("test", "hash_test")));
+
     dPrint("test", generateHash(litem("test", "hash_test").getAllTags()));
+
     profiler_end("test_generateHash");
 
     tr();

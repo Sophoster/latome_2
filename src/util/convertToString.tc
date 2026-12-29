@@ -1,0 +1,18 @@
+function convertToString(input: any): str {
+    line input_type = getType(input);
+    
+    if (input_type == "String") {
+        return input as str;
+    }
+
+    if (input_type == "Styled Text") {
+        return txt.getExpression(input as txt);
+    }
+
+    if (["Dictionary", "List", "Number"].contains(input_type)) {
+        return var.toJSON(input as num);
+    }
+
+    return str.setToString(input);
+
+}

@@ -50,16 +50,19 @@ function init {
         };
 
         declare saved tests_enabled = True;
-
-        declare global movementKeyNames: list[str] = ["Forward", "Backward", "Left", "Right", "Jump", "Sneak", "Sprint"];
-        declare global movementKeyButtons: list[str] = ["Forward (W)", "Backward (S)", "Left (A)", "Right (D)", "Jump (Space)", "Sneak (Left Shift)", "Sprint (Left Control)"];
-        declare global movementKeyNamesToButtons: dict[str] = dict.create(movementKeyNames, movementKeyButtons);
-        declare global movementKeyButtonsToNames: dict[str] = dict.create(movementKeyButtons, movementKeyNames);
-
         declare saved trace_enabled = True;
+
+        declare saved max_log_length = 9001;
+        declare saved log_time = True;
+
+        declare global movementKey_names: list[str] = ["Forward", "Backward", "Left", "Right", "Jump", "Sneak", "Sprint"];
+        declare global movementKey_buttons: list[str] = ["Forward (W)", "Backward (S)", "Left (A)", "Right (D)", "Jump (Space)", "Sneak (Left Shift)", "Sprint (Left Control)"];
+        declare global movementKey_namesToButtons: dict[str] = dict.create(movementKey_names, movementKey_buttons);
+        declare global movementKey_buttonsToNames: dict[str] = dict.create(movementKey_buttons, movementKey_names);
 
         trace_initialize();
         profiler_initialize();
+        log_initialize();
 
         dbCreate_colors();
 

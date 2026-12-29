@@ -7,15 +7,15 @@ function detectMovementKeyChanges(): list[str], list[str] {trace_append("detectM
     line pressedMovementKeys: list[str] = [];
     line releasedMovementKeys: list[str] = [];
 
-    for (line key of movementKeyButtons) {
+    for (line key of movementKey_buttons) {
         //print(key);
         if (event.movementKeyEquals(action="Just pressed", key=key)) {
-            pressedMovementKeys.append(movementKeyButtonsToNames[key]);
+            pressedMovementKeys.append(movementKey_buttonsToNames[key]);
             continue;
         }
 
         if (event.movementKeyEquals(action="Just released", key=key)) {
-            releasedMovementKeys.append(movementKeyButtonsToNames[key]);
+            releasedMovementKeys.append(movementKey_buttonsToNames[key]);
         }
     }
 
