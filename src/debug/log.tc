@@ -20,19 +20,24 @@ function log_write(message: str) {
 }
 
 function log_view() {
-    line line_width: num = 300;
+    line line_characters_width = 300;
+    line line_pixels_width = 800;
+    line line_pixels_height = 16;
+    line max_characters = 10000;
+    line max_lines = 100;
 
     line log_dialog: dialog = dialog.create("log_view", s"Game Log", canClose="True", type="Notice");
     line spaced_messages: list[str] = [];
 
-    log_dialog.addTextInput("command", s"", 800, 1000, 100, 64, showLabel="False");
+    log_dialog.addTextInput("command", s"Command", line_pixels_width, max_characters, max_lines, 4*line_pixels_height, showLabel="True");
+    log_dialog.addTextInput("search", s"Search", line_pixels_width, max_characters, max_lines, 2*line_pixels_height, showLabel="True");
 
     for (line message of game_log) {
-        line spaces = line_width - message.len();
+        line spaces = line_characters_width - message.len();
         line spaces_string = " ".repeat(spaces);
 
         spaced_messages.append("%var(message)%var(spaces_string)");
-        log_dialog.addBodyText(txt.parseExpression("%var(message)%var(spaces_string)"), 800);
+        log_dialog.addBodyText(txt.parseExpression("%var(message)%var(spaces_string)"), line_pixels_width);
 
     }
 
