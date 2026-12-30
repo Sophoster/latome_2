@@ -9,7 +9,7 @@ function convertToString(input: any): str {
         return txt.getExpression(input as txt);
     }
 
-    if (["Dictionary", "List", "Number"].contains(input_type)) {
+    if (var.equals(input_type, "Dictionary", "List", "Number")) {
         return var.toJSON(input as num);
     }
 

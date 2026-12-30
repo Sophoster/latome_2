@@ -11,25 +11,11 @@ function generateHash(data: any): num {trace_append("generateHash");
     line input_type = getType(data);
     line json = "";
 
-    if (list.contains([
-            "Number", 
-            "String", 
-            "List", 
-            "Dictionary"
-        ], input_type)) {
-
+    if (var.equals(input_type, "Number", "String", "List", "Dictionary")) {
         json = var.toJSON(data as num);
     }
 
-    if (list.contains([ 
-            "Location", 
-            "Potion effect", 
-            "Sound", 
-            "Particle", 
-            "Vector", 
-            "Dialog"
-        ], input_type)) {
-
+    if (var.equals(input_type, "Location", "Potion effect", "Sound", "Particle", "Vector", "Dialog")) {
         json = str.setToString(data);
     }
 
